@@ -15,7 +15,7 @@ import sys
 ##
 def charging_pile_warning(file_path):
     work_dir = os.getcwd()
-    base_path = os.path.join(work_dir, 'njupt', 'src', 'main', 'java', 'FaultWarning')
+    base_path = os.path.join('/home', 'pec-Sepa', 'FaultWarning')
     # 读取故障预警模型和故障分类模型
     with open(os.path.join(base_path, "warning_model.dat"), "rb") as f:
         warning_model = pickle.load(f)
