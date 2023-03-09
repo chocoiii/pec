@@ -22,3 +22,16 @@
 16. 在线构建器：拖动表单元素生成相应的HTML代码。
 17. 连接池监视：监视当前系统数据库连接池状态，可进行分析SQL找出系统性能瓶颈。
 
+## 服务器部署
+1.下载目录
+/home/pec-Sepa/download/FaultDiagnosis
+/home/pec-Sepa/download/lineloss
+2.上传目录
+/home/pec-Sepa/upload/FaultDiagnosis
+/home/pec-Sepa/upload/lineloss
+3.nt目录
+/home/pec-Sepa/nt
+4.python相关目录
+/home/pec-Sepa/FaultWarning
+5.部署命令
+nohup java -jar pec-admin.jar >log-pec.txt &
