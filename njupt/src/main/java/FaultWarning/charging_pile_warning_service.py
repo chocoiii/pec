@@ -66,10 +66,9 @@ def charging_pile_warning(file_path):
 
 
 if __name__ == '__main__':
-    work_dir = os.getcwd()
     task_id = sys.argv[1]
-    result = charging_pile_warning(os.path.join(work_dir, 'upload', 'FaultDiagnosis', task_id + '.xlsx'))
-    with open(os.path.join(work_dir, 'download', 'FaultDiagnosis', task_id + '.txt'), "w", encoding='utf-8') as f:
+    result = charging_pile_warning(os.path.join('/home', 'pec-Sepa', 'upload', 'FaultDiagnosis', task_id + '.xlsx'))
+    with open(os.path.join('/home', 'pec-Sepa', 'download', 'FaultDiagnosis', task_id + '.txt'), "w", encoding='utf-8') as f:
         for line in result:
             for each in line:
                 f.write(str(each) + ' ')

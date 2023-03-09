@@ -108,7 +108,7 @@ public class Inference {
             File file = new File(static_path);
             List<Map> result = db.executeSqlQuery(String.format("select status from inference where task_id='%s'", task_id));
             int status = (int) result.get(0).get("status");
-            if (!(file.exists() && status == 2)){
+            if (!file.exists()){
                 log.error(String.format("[Inference] task_id [%s] no file to download, maybe task isn't over!", task_id));
                 return null;
             }
@@ -143,7 +143,7 @@ public class Inference {
             int status = (int) result.get(0).get("status");
             String static_path = PageConfig.Inference_download + task_id + ".txt";
             File file = new File(static_path);
-            if(!(status == 2 && file.exists())){
+            if(!file.exists()){
                 log.error(String.format("[Inference] task_id [%s] get result failed!", task_id));
                 return AjaxResult.error(String.format("[Inference] task_id [%s] get result failed!", task_id));
             }
