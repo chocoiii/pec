@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -64,19 +63,19 @@ public class KnowledgeAudit {
             String[] arr = keys.toArray(new String[keys.size()]);
             switch (query_param.size()){
                 case 1:
-                    sql = String.format("select * from knowledge_audit where %s like '%%%s%%'",
+                    sql = String.format("select * from knowledge_audit where %s='%%%s%%'",
                             arr[0],
                             query_param.get(arr[0]));
                     break;
                 case 2:
-                    sql = String.format("select * from knowledge_audit where %s like '%%%s%%' and %s like '%%%s%%'",
+                    sql = String.format("select * from knowledge_audit where %s='%%%s%%' and %s='%%%s%%'",
                             arr[0],
                             query_param.get(arr[0]),
                             arr[1],
                             query_param.get(arr[1]));
                     break;
                 case 3:
-                    sql = String.format("select * from knowledge_audit where %s like '%%%s%%' and %s like '%%%s%%' and %s like '%%%s%%'",
+                    sql = String.format("select * from knowledge_audit where %s='%%%s%%' and %s='%%%s%%' and %s='%%%s%%'",
                             arr[0],
                             query_param.get(arr[0]),
                             arr[1],
@@ -85,7 +84,7 @@ public class KnowledgeAudit {
                             query_param.get(arr[2]));
                     break;
                 case 4:
-                    sql = String.format("select * from knowledge_audit where %s like '%%%s%%' and %s like '%%%s%%' and %s like '%%%s%%' and %s like '%%%s%%'",
+                    sql = String.format("select * from knowledge_audit where %s='%%%s%%' and %s='%%%s%%' and %s='%%%s%%' and %s='%%%s%%'",
                             arr[0],
                             query_param.get(arr[0]),
                             arr[1],
@@ -117,7 +116,7 @@ public class KnowledgeAudit {
             LocalDateTime date = LocalDateTime.now();
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             String format_date = date.format(formatter);
-            String sql = String.format("insert into knowledge_audit values(null,'%s','%s','%s',NOW(),'%s','未通过',null,'%s')", knowledge_type, severity_level, description, entry_person, audit_person);
+            String sql = String.format("insert into knowledge_audit values(null,'%s','%s','%s','%s','%s','未通过',null,'%s')", knowledge_type, severity_level, description, format_date, entry_person, audit_person);
             db.executeSqlUpdate(sql);
             log.debug("[Knowledge Audit] create successfully!");
             return AjaxResult.success("[Knowledge Audit] create successfully!");
@@ -133,7 +132,7 @@ public class KnowledgeAudit {
         try {
             List result = db.executeSqlQuery("select * from knowledge_audit where status='通过'");
             log.debug("[Knowledge Audit] AlreadyInit successfully!");
-            return AjaxResult.success("[[Knowledge Audit] AlreadyInit successfully!", result);
+            return AjaxResult.success("[Knowledge Audit] AlreadyInit successfully!", result);
         }catch (Exception e){
             log.error("[Knowledge Audit] AlreadyInit failed!");
             return AjaxResult.error(ExceptionUtil.getExceptionMessage(e));
