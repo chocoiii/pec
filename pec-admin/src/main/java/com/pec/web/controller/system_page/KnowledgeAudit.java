@@ -63,19 +63,19 @@ public class KnowledgeAudit {
             String[] arr = keys.toArray(new String[keys.size()]);
             switch (query_param.size()){
                 case 1:
-                    sql = String.format("select * from knowledge_audit where %s='%%%s%%'",
+                    sql = String.format("select * from knowledge_audit where %s='%s'",
                             arr[0],
                             query_param.get(arr[0]));
                     break;
                 case 2:
-                    sql = String.format("select * from knowledge_audit where %s='%%%s%%' and %s='%%%s%%'",
+                    sql = String.format("select * from knowledge_audit where %s='%s' and %s='%s'",
                             arr[0],
                             query_param.get(arr[0]),
                             arr[1],
                             query_param.get(arr[1]));
                     break;
                 case 3:
-                    sql = String.format("select * from knowledge_audit where %s='%%%s%%' and %s='%%%s%%' and %s='%%%s%%'",
+                    sql = String.format("select * from knowledge_audit where %s='%s' and %s='%s' and %s='%s'",
                             arr[0],
                             query_param.get(arr[0]),
                             arr[1],
@@ -84,7 +84,7 @@ public class KnowledgeAudit {
                             query_param.get(arr[2]));
                     break;
                 case 4:
-                    sql = String.format("select * from knowledge_audit where %s='%%%s%%' and %s='%%%s%%' and %s='%%%s%%' and %s='%%%s%%'",
+                    sql = String.format("select * from knowledge_audit where %s='%s' and %s='%s' and %s='%s' and %s='%s'",
                             arr[0],
                             query_param.get(arr[0]),
                             arr[1],
