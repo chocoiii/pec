@@ -127,14 +127,13 @@ public class Fuse{
         try {
             String static_path = PageConfig.Fuse_download + task_id;
             String zip_path = static_path + ".zip";
-            File file = new File(static_path);
+            File zip = new File(zip_path);
             List<Map> result = db.executeSqlQuery(String.format("select status from fuse where task_id='%s'", task_id));
             int status = (int) result.get(0).get("status");
-            if (!(file.exists() && status == 2)){
+            if (!(zip.exists() && status == 2)){
                 log.error(String.format("[Fuse] task_id [%s] no file to download, maybe task isn't over!", task_id));
                 return null;
             }
-            File zip = new File(zip_path);
             if (!(zip.exists())){
                 ZipUtils.zip(static_path, zip_path);
             }
